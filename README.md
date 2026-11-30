@@ -1,5 +1,8 @@
 # ライブ記録アプリ（仮称）
 
+## ER図
+[![Image from Gyazo](https://i.gyazo.com/b7c4ab205c128e5fc59380dfcd8fef22.png)](https://gyazo.com/b7c4ab205c128e5fc59380dfcd8fef22)
+
 ## 画面遷移図
 Figma：
 https://www.figma.com/design/BRckQx6moojgMiKfRMF1mZ/%E5%8D%92%E6%A5%AD%E5%88%B6%E4%BD%9C?node-id=0-1&t=CUXWU4gPTfWsuPLc-1
@@ -122,7 +125,7 @@ https://www.figma.com/design/BRckQx6moojgMiKfRMF1mZ/%E5%8D%92%E6%A5%AD%E5%88%B6%
 - ライブ情報の登録機能（日付・会場・アーティスト・セットリスト・メモ）
 - 記録一覧表示・検索機能
 - 分析機能（アーティストランキング、楽曲ランキング、コンプリート率の表示）
-- アーティスト楽曲一覧（マスタデータ）登録機能（コンプリート率の算出用）
+- アーティスト楽曲一覧（マスタデータ）登録機能（ユーザーによる手入力を想定、コンプリート率の算出用）
 
 ### 本リリースで作る機能
 
