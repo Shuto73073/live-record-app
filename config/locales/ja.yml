@@ -8,3 +8,5 @@ ja:
         email: メールアドレス
         password: パスワード
         password_confirmation: パスワード（確認）
+      artist:
+        name: アーティスト名
