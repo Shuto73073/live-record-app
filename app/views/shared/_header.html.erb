@@ -1,0 +1,15 @@
+<header class="navbar bg-base-100 shadow-sm">
+  <div class="flex-1">
+    <%= link_to "ライブコレクション", root_path, class: "btn btn-ghost text-xl" %>
+  </div>
+
+  <div class="flex items-center gap-2">
+    <% if logged_in? %>
+      <span><%= current_user.name %> さん</span>
+      <%= button_to "ログアウト", logout_path, method: :delete, class: "btn btn-ghost btn-sm" %>
+    <% else %>
+      <%= link_to "新規会員登録", new_user_path, class: "btn btn-primary btn-sm" %>
+      <%= link_to "ログイン", login_path, class: "btn btn-ghost btn-sm" %>
+    <% end %>
+  </div>
+</header>
