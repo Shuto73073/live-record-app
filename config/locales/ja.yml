@@ -2,6 +2,8 @@ ja:
   activerecord:
     models:
       user: ユーザー
+      artist: アーティスト
+      song: 楽曲
     attributes:
       user:
         name: ユーザー名
@@ -10,3 +12,7 @@ ja:
         password_confirmation: パスワード（確認）
       artist:
         name: アーティスト名
+      song:
+        title: 曲名
+      artist/songs:
+        title: 曲名
