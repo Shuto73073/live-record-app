@@ -1,0 +1,20 @@
+class ArtistsController < ApplicationController
+  def new
+    @artist = Artist.new
+  end
+
+  def create
+    @artist = current_user.artists.build(artist_params)
+    if @artist.save
+      redirect_to root_path, notice: "アーティストを登録しました"
+    else
+      render :new, status: :unprocessable_content
+    end
+  end
+
+  private
+
+  def artist_params
+    params.require(:artist).permit(:name)
+  end
+end
