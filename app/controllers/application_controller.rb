@@ -31,7 +31,7 @@ class ApplicationController < ActionController::Base
 
   def redirect_if_logged_in
     if logged_in?
-      redirect_to root_path
+      redirect_to artists_path
     end
   end
 end

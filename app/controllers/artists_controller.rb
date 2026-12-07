@@ -1,4 +1,8 @@
 class ArtistsController < ApplicationController
+  def index
+    @artists = current_user.artists.includes(:songs).order(created_at: :desc)
+  end
+
   def new
     @artist = Artist.new
     @artist.songs.build
@@ -7,7 +11,7 @@ class ArtistsController < ApplicationController
   def create
     @artist = current_user.artists.build(artist_params)
     if @artist.save
-      redirect_to root_path, notice: "アーティストを登録しました"
+      redirect_to artists_path, notice: "アーティストを登録しました"
     else
       render :new, status: :unprocessable_content
     end
