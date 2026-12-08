@@ -3,32 +3,5 @@
 <div class="max-w-md mx-auto px-4 py-12">
   <h1 class="text-2xl font-bold text-center mb-8">アーティスト登録</h1>
 
-  <%= form_with model: @artist do |f| %>
-    <%= render "shared/error_messages", model: @artist %>
-
-    <div class="mb-6">
-      <%= f.label :name, class: "block mb-1" %>
-      <%= f.text_field :name, class: "input w-full" %>
-    </div>
-
-    <div class="mb-6" data-controller="nested-form">
-      <p class="mb-1">楽曲</p>
-
-      <div data-nested-form-target="list">
-        <%= f.fields_for :songs do |song_form| %>
-          <%= render "song_fields", f: song_form %>
-        <% end %>
-      </div>
-
-      <template data-nested-form-target="template">
-        <%= f.fields_for :songs, Song.new, child_index: "NEW_RECORD" do |song_form| %>
-          <%= render "song_fields", f: song_form %>
-        <% end %>
-      </template>
-
-      <button type="button" class="btn btn-outline btn-sm" data-action="nested-form#add">＋ 楽曲を追加</button>
-    </div>
-    
-    <%= f.submit "登録する", class: "btn btn-primary w-full" %>
-  <% end %>
+  <%= render "form", artist: @artist %>
 </div>
