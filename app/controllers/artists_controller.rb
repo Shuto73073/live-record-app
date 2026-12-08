@@ -1,5 +1,5 @@
 class ArtistsController < ApplicationController
-  before_action :set_artist, only: [ :show, :edit, :update ]
+  before_action :set_artist, only: [ :show, :edit, :update, :destroy ]
 
   def index
     @artists = current_user.artists.includes(:songs).order(created_at: :desc)
@@ -32,6 +32,11 @@ class ArtistsController < ApplicationController
     else
       render :edit, status: :unprocessable_content
     end
+  end
+
+  def destroy
+    @artist.destroy
+    redirect_to artists_path, notice: "アーティストを削除しました", status: :see_other
   end
 
   private
