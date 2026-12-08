@@ -1,0 +1,21 @@
+<% content_for(:title, "ライブ記録一覧 | ライブコレクション") %>
+
+<div class="max-w-3xl mx-auto px-4 py-12">
+  <h1 class="text-2xl font-bold mb-8">ライブ記録一覧</h1>
+
+  <% if @live_records.any? %>
+    <ul class="list bg-base-100 rounded-box shadow">
+      <% @live_records.each do |live_record| %>
+        <li class="list-row items-center">
+          <div><%= l live_record.event_date %></div>
+          <div class="list-col-grow">
+            <div class="font-bold"><%= live_record.artist.name %></div>
+            <div class="text-sm"><%= live_record.place %></div>
+          </div>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p class="text-center">まだライブ記録がありません。</p>
+  <% end %>
+</div>
