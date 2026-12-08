@@ -3,6 +3,11 @@ class ArtistsController < ApplicationController
     @artists = current_user.artists.includes(:songs).order(created_at: :desc)
   end
 
+  def show
+    @artist = current_user.artists.find(params[:id])
+    @songs = @artist.songs.order(created_at: :asc)
+  end
+
   def new
     @artist = Artist.new
     @artist.songs.build
