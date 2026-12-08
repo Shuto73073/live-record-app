@@ -1,10 +1,11 @@
 class ArtistsController < ApplicationController
+  before_action :set_artist, only: [ :show, :edit, :update ]
+
   def index
     @artists = current_user.artists.includes(:songs).order(created_at: :desc)
   end
 
   def show
-    @artist = current_user.artists.find(params[:id])
     @songs = @artist.songs.order(created_at: :asc)
   end
 
@@ -22,9 +23,24 @@ class ArtistsController < ApplicationController
     end
   end
 
+  def edit
+  end
+
+  def update
+    if @artist.update(artist_params)
+      redirect_to artist_path(@artist), notice: "アーティストを更新しました"
+    else
+      render :edit, status: :unprocessable_content
+    end
+  end
+
   private
 
+  def set_artist
+    @artist = current_user.artists.find(params[:id])
+  end
+
   def artist_params
-    params.require(:artist).permit(:name, songs_attributes: [ :title ])
+    params.require(:artist).permit(:name, songs_attributes: [ :id, :title, :_destroy ])
   end
 end

@@ -1,3 +1,5 @@
-<div class="mb-2">
+<div class="nested-fields flex gap-2 mb-2 <%= "hidden" if f.object.marked_for_destruction? %>">
   <%= f.text_field :title, class: "input w-full", placeholder: "曲名" %>
+  <%= f.hidden_field :_destroy %>
+  <button type="button" class="btn btn-ghost" data-action="nested-form#remove">削除</button>
 </div>
