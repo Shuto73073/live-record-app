@@ -1,0 +1,18 @@
+<% content_for(:title, "ライブ記録登録 | ライブコレクション") %>
+
+<div class="max-w-md mx-auto px-4 py-12">
+  <h1 class="text-2xl font-bold text-center mb-8">ライブ記録登録</h1>
+
+  <% if @artists.any? %>
+    <%= render "form", live_record: @live_record, artists: @artists %>
+  <% else %>
+    <p class="text-center mb-6">先にアーティストを登録してください。</p>
+    <div class="text-center">
+      <%= link_to "アーティストを登録する", new_artist_path, class: "btn btn-primary" %>
+    </div>
+  <% end %>
+
+  <div class="mt-6 text-center">
+    <%= link_to "ライブ記録一覧に戻る", live_records_path, class: "btn btn-ghost" %>
+  </div>
+</div>

@@ -1,0 +1,60 @@
+<% if live_record.artist %>
+  <% songs = live_record.artist.songs %>
+<% else %>
+  <% songs = [] %>
+<% end %>
+
+<%= form_with model: live_record do |f| %>
+  <%= render "shared/error_messages", model: live_record %>
+
+  <div data-controller="nested-form setlist">
+    <div class="mb-6">
+      <%= f.label :artist_id, class: "block mb-1" %>
+      <%= f.collection_select :artist_id, artists, :id, :name, { prompt: "選択してください" }, class: "select w-full", data: { setlist_target: "artist", action: "setlist#changeArtist" } %>
+    </div>
+
+    <div class="mb-6">
+      <%= f.label :event_date, class: "block mb-1" %>
+      <%= f.date_field :event_date, class: "input w-full" %>
+    </div>
+
+    <div class="mb-6">
+      <%= f.label :place, class: "block mb-1" %>
+      <%= f.text_field :place, class: "input w-full" %>
+    </div>
+
+    <div class="mb-6">
+      <p class="mb-1">セットリスト</p>
+
+      <div data-nested-form-target="list">
+        <%= f.fields_for :setlist_items do |item_form| %>
+          <%= render "setlist_item_fields", f: item_form, songs: songs %>
+        <% end %>
+      </div>
+
+      <template data-nested-form-target="template">
+        <%= f.fields_for :setlist_items, SetlistItem.new, child_index: "NEW_RECORD" do |item_form| %>
+          <%= render "setlist_item_fields", f: item_form, songs: songs %>
+        <% end %>
+      </template>
+
+      <% artists.each do |artist| %>
+        <template data-setlist-target="songOptions" data-artist-id="<%= artist.id %>">
+          <option value="">曲を選択してください</option>
+          <% artist.songs.each do |song| %>
+            <option value="<%= song.id %>"><%= song.title %></option>
+          <% end %>
+        </template>
+      <% end %>
+
+      <button type="button" class="btn btn-outline btn-sm" data-action="nested-form#add">＋ 曲を追加</button>
+    </div>
+
+    <div class="mb-6">
+      <%= f.label :memo, class: "block mb-1" %>
+      <%= f.text_area :memo, rows: 5, class: "textarea w-full" %>
+    </div>
+  </div>
+
+  <%= f.submit class: "btn btn-primary w-full" %>
+<% end %>

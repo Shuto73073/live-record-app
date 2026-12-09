@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_08_094041) do
+ActiveRecord::Schema[8.1].define(version: 2026_12_09_003520) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
@@ -32,6 +32,16 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_094041) do
     t.index ["artist_id"], name: "index_live_records_on_artist_id"
   end
 
+  create_table "setlist_items", force: :cascade do |t|
+    t.bigint "live_record_id", null: false
+    t.bigint "song_id", null: false
+    t.integer "position"
+    t.datetime "created_at", null: false
+    t.datetime "updated_at", null: false
+    t.index ["live_record_id"], name: "index_setlist_items_on_live_record_id"
+    t.index ["song_id"], name: "index_setlist_items_on_song_id"
+  end
+
   create_table "songs", force: :cascade do |t|
     t.bigint "artist_id", null: false
     t.string "title", null: false
@@ -51,5 +61,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_08_094041) do
 
   add_foreign_key "artists", "users"
   add_foreign_key "live_records", "artists"
+  add_foreign_key "setlist_items", "live_records"
+  add_foreign_key "setlist_items", "songs"
   add_foreign_key "songs", "artists"
 end
