@@ -22,7 +22,7 @@
   <% if params[:keyword].present? %>
     <div class="flex justify-between items-center mb-4">
       <p>「<%= params[:keyword] %>」の検索結果：<%= @live_records.size %>件</p>
-      <%= link_to "クリア", live_records_path, class: "btn btn-ghost btn-sm" %>
+      <%= link_to "クリア", live_records_path(artist_id: params[:artist_id]), class: "btn btn-ghost btn-sm" %>
     </div>
   <% end %>
 
