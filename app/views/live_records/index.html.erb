@@ -6,9 +6,17 @@
     <%= link_to "新規登録", new_live_record_path, class: "btn btn-primary" %>
   </div>
 
-  <%= form_with url: live_records_path, method: :get, class: "flex gap-2 mb-4" do |f| %>
+  <%= form_with url: live_records_path, method: :get, class: "flex flex-col sm:flex-row gap-2 mb-4" do |f| %>
+    <%= f.collection_select :artist_id, @artists, :id, :name, { include_blank: "すべてのアーティスト", selected: params[:artist_id] }, class: "select sm:w-56 shrink-0" %>
     <%= f.search_field :keyword, value: params[:keyword], placeholder: "アーティスト名・曲名・会場", class: "input w-full" %>
     <%= f.submit "検索", class: "btn btn-primary" %>
+  <% end %>
+
+  <% if @artist %>
+    <div class="flex justify-between items-center mb-4">
+      <p class="font-bold"><%= @artist.name %>の記録</p>
+      <%= link_to "すべての記録を表示", live_records_path, class: "btn btn-ghost btn-sm" %>
+    </div>
   <% end %>
 
   <% if params[:keyword].present? %>
@@ -30,7 +38,7 @@
         </li>
       <% end %>
     </ul>
-  <% elsif params[:keyword].present? %>
+  <% elsif params[:keyword].present? || @artist %>
     <p class="text-center">該当するライブ記録がありません。</p>
   <% else %>
     <p class="text-center">まだライブ記録がありません。</p>
