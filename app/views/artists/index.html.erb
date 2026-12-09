@@ -9,9 +9,10 @@
   <% if @artists.any? %>
     <ul class="list bg-base-100 rounded-box shadow">
       <% @artists.each do |artist| %>
-        <li class="list-row item-center" >
-          <div class="list-col-grow font-bold"><%= link_to artist.name %></div>
+        <li class="list-row items-center" >
+          <div class="list-col-grow font-bold"><%= artist.name %></div>
           <div><%= artist.songs.size %>曲</div>
+          <%= link_to "ライブ記録", live_records_path(artist_id: artist.id), class: "btn btn-outline btn-sm" %>
           <%= link_to "アーティスト詳細", artist_path(artist), class: "btn btn-outline btn-sm" %>
         </li>
       <% end %>

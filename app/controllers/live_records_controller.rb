@@ -1,8 +1,13 @@
 class LiveRecordsController < ApplicationController
-  before_action :set_artists, only: [ :new, :create ]
+  before_action :set_artists, only: [ :index, :new, :create ]
 
   def index
     @live_records = current_user.live_records.includes(:artist).order(event_date: :desc)
+
+    if params[:artist_id].present?
+      @artist = current_user.artists.find(params[:artist_id])
+      @live_records = @live_records.where(artist: @artist)
+    end
 
     if params[:keyword].present?
       keyword = "%#{params[:keyword]}%"
