@@ -3,6 +3,11 @@ class LiveRecordsController < ApplicationController
 
   def index
     @live_records = current_user.live_records.includes(:artist).order(event_date: :desc)
+
+    if params[:keyword].present?
+      keyword = "%#{params[:keyword]}%"
+      @live_records = @live_records.left_joins(setlist_items: :song).where("artists.name ILIKE ? OR songs.title ILIKE ? OR live_records.place ILIKE ?", keyword, keyword, keyword).distinct
+    end
   end
 
   def new
