@@ -1,5 +1,33 @@
 class LiveRecordsController < ApplicationController
+  before_action :set_artists, only: [ :new, :create ]
+
   def index
     @live_records = current_user.live_records.includes(:artist).order(event_date: :desc)
+  end
+
+  def new
+    @live_record = LiveRecord.new
+    @live_record.setlist_items.build
+  end
+
+  def create
+    @live_record = LiveRecord.new(live_record_params)
+    @live_record.artist = current_user.artists.find_by(id: params[:live_record][:artist_id])
+    if @live_record.save
+      redirect_to live_records_path, notice: "ライブ記録を登録しました"
+    else
+      flash.now[:alert] = "ライブ記録を登録できませんでした"
+      render :new, status: :unprocessable_content
+    end
+  end
+
+  private
+
+  def set_artists
+    @artists = current_user.artists.includes(:songs).order(created_at: :asc)
+  end
+
+  def live_record_params
+    params.require(:live_record).permit(:event_date, :place, :memo, setlist_items_attributes: [ :id, :song_id, :_destroy ])
   end
 end

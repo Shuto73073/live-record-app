@@ -1,0 +1,5 @@
+<div class="nested-fields flex gap-2 mb-2 <%= "hidden" if f.object.marked_for_destruction? %>">
+  <%= f.collection_select :song_id, songs, :id, :title, { include_blank: "曲を選択してください" }, class: "select w-full", data: { setlist_target: "songSelect" } %>
+  <%= f.hidden_field :_destroy %>
+  <button type="button" class="btn btn-ghost" data-action="nested-form#remove">削除</button>
+</div>

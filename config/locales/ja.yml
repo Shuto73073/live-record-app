@@ -4,6 +4,8 @@ ja:
       user: ユーザー
       artist: アーティスト
       song: 楽曲
+      live_record: ライブ記録
+      setlist_item: セットリスト
     attributes:
       user:
         name: ユーザー名
@@ -16,3 +18,11 @@ ja:
         title: 曲名
       artist/songs:
         title: 曲名
+      live_record:
+        artist: アーティスト
+        artist_id: アーティスト
+        event_date: 開催日
+        place: 開催場所
+        memo: メモ
+      live_record/setlist_items:
+        song: 曲

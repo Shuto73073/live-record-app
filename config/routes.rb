@@ -21,5 +21,5 @@ Rails.application.routes.draw do
   delete "logout", to: "sessions#destroy"
 
   resources :artists, only: [ :index, :show, :new, :create, :edit, :update, :destroy ]
-  resources :live_records, only: [ :index ]
+  resources :live_records, only: [ :index, :new, :create ]
 end
