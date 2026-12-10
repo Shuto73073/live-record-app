@@ -5,6 +5,7 @@ class LiveRecord < ApplicationRecord
   accepts_nested_attributes_for :setlist_items, reject_if: :all_blank, allow_destroy: true
 
   validates :event_date, presence: true
+  validates :title, length: { maximum: 100 }
   validates :place, length: { maximum: 50 }
   validates :memo, length: { maximum: 1000 }
   validate :songs_must_belong_to_artist

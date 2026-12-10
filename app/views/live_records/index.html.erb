@@ -8,7 +8,7 @@
 
   <%= form_with url: live_records_path, method: :get, class: "flex flex-col sm:flex-row gap-2 mb-4" do |f| %>
     <%= f.collection_select :artist_id, @artists, :id, :name, { include_blank: "すべてのアーティスト", selected: params[:artist_id] }, class: "select sm:w-56 shrink-0" %>
-    <%= f.search_field :keyword, value: params[:keyword], placeholder: "アーティスト名・曲名・会場", class: "input w-full" %>
+    <%= f.search_field :keyword, value: params[:keyword], placeholder: "アーティスト名・ライブ名・曲名・会場", class: "input w-full" %>
     <%= f.submit "検索", class: "btn btn-primary" %>
   <% end %>
 
@@ -30,10 +30,13 @@
     <ul class="list bg-base-100 rounded-box shadow">
       <% @live_records.each do |live_record| %>
         <li class="list-row items-center">
-          <div><%= l live_record.event_date %></div>
-          <div class="list-col-grow">
-            <div class="font-bold"><%= live_record.artist.name %></div>
-            <div class="text-sm"><%= live_record.place %></div>
+          <div class="tabular-nums"><%= l live_record.event_date %></div>
+          <div class="list-col-grow flex flex-col sm:flex-row sm:items-center gap-x-6">
+            <div class="shrink-0 sm:w-48">
+              <div class="font-bold"><%= live_record.artist.name %></div>
+              <div class="text-sm"><%= live_record.place %></div>
+            </div>
+            <div><%= live_record.title %></div>
           </div>
           <%= link_to "詳細", live_record_path(live_record), class: "btn btn-outline btn-sm" %>
         </li>

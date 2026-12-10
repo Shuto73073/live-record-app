@@ -24,5 +24,6 @@ ja:
         event_date: 開催日
         place: 開催場所
         memo: メモ
+        title: ライブ名
       live_record/setlist_items:
         song: 曲

@@ -12,7 +12,7 @@ class LiveRecordsController < ApplicationController
 
     if params[:keyword].present?
       keyword = "%#{params[:keyword]}%"
-      @live_records = @live_records.left_joins(setlist_items: :song).where("artists.name ILIKE ? OR songs.title ILIKE ? OR live_records.place ILIKE ?", keyword, keyword, keyword).distinct
+      @live_records = @live_records.left_joins(setlist_items: :song).where("artists.name ILIKE ? OR live_records.title ILIKE ? OR songs.title ILIKE ? OR live_records.place ILIKE ?", keyword, keyword, keyword, keyword).distinct
     end
   end
 
@@ -66,6 +66,6 @@ class LiveRecordsController < ApplicationController
   end
 
   def live_record_params
-    params.require(:live_record).permit(:event_date, :place, :memo, setlist_items_attributes: [ :id, :song_id, :_destroy ])
+    params.require(:live_record).permit(:event_date, :title, :place, :memo, setlist_items_attributes: [ :id, :song_id, :_destroy ])
   end
 end
