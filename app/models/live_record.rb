@@ -1,6 +1,6 @@
 class LiveRecord < ApplicationRecord
   belongs_to :artist
-  has_many :setlist_items, dependent: :destroy
+  has_many :setlist_items, -> { order(:position) }, dependent: :destroy
 
   accepts_nested_attributes_for :setlist_items, reject_if: :all_blank, allow_destroy: true
 
