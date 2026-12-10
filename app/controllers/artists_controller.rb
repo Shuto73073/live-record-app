@@ -32,11 +32,16 @@ class ArtistsController < ApplicationController
     else
       render :edit, status: :unprocessable_content
     end
+  rescue ActiveRecord::RecordNotDestroyed
+    redirect_to edit_artist_path(@artist), alert: "セットリストに曲が登録されているため削除できません。先にセットリストを編集してください", status: :see_other
   end
 
   def destroy
-    @artist.destroy
-    redirect_to artists_path, notice: "アーティストを削除しました", status: :see_other
+    if @artist.destroy
+      redirect_to artists_path, notice: "アーティストを削除しました", status: :see_other
+    else
+      redirect_to artist_path(@artist), alert: "ライブ記録が存在するため、削除できません。先に同アーティストのライブ記録を削除してください", status: :see_other
+    end
   end
 
   private
