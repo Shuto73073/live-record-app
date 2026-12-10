@@ -1,0 +1,40 @@
+<% content_for(:title, "#{@live_record.artist.name}（#{l @live_record.event_date}） | ライブコレクション") %>
+
+<div class="max-w-3xl mx-auto px-4 py-12">
+  <div class="mb-8">
+    <h1 class="text-2xl font-bold"><%= @live_record.artist.name %></h1>
+    <p class="mt-2"><%= l @live_record.event_date %></p>
+    <% if @live_record.place.present? %>
+      <p><%= @live_record.place %></p>
+    <% end %>
+  </div>
+
+  <h2 class="text-xl font-bold mb-4">セットリスト（<%= @setlist_items.size %>曲）</h2>
+
+  <% if @setlist_items.any? %>
+    <ul class="list bg-base-100 rounded-box shadow mb-8">
+      <% @setlist_items.each do |setlist_item| %>
+        <li class="list-row">
+          <div class="font-bold"><%= setlist_item.position %></div>
+          <div><%= setlist_item.song.title %></div>
+        </li>
+      <% end %>
+    </ul>
+  <% else %>
+    <p class="mb-8">セットリストはまだ登録されていません。</p>
+  <% end %>
+
+  <h2 class="text-xl font-bold mb-4">メモ</h2>
+
+  <% if @live_record.memo.present? %>
+    <div class="bg-base-100 rounded-box shadow p-4">
+      <%= simple_format(@live_record.memo) %>
+    </div>
+  <% else %>
+    <p>メモはありません。</p>
+  <% end %>
+
+  <div class="mt-8">
+    <%= link_to "ライブ記録一覧に戻る", live_records_path, class: "btn btn-ghost" %>
+  </div>
+</div>

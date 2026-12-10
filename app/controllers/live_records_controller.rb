@@ -15,6 +15,11 @@ class LiveRecordsController < ApplicationController
     end
   end
 
+  def show
+    @live_record = current_user.live_records.find(params[:id])
+    @setlist_items = @live_record.setlist_items.includes(:song).order(:position)
+  end
+
   def new
     @live_record = LiveRecord.new
     @live_record.setlist_items.build
