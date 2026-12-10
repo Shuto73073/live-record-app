@@ -1,13 +1,19 @@
 <% content_for(:title, "#{@live_record.artist.name}（#{l @live_record.event_date}） | ライブコレクション") %>
 
 <div class="max-w-3xl mx-auto px-4 py-12">
-  <div class="mb-8">
-    <h1 class="text-2xl font-bold"><%= @live_record.artist.name %></h1>
-    <p class="mt-2"><%= l @live_record.event_date %></p>
-    <% if @live_record.place.present? %>
-      <p><%= @live_record.place %></p>
-    <% end %>
+  <div class="flex justify-between items-start mb-8">
+    <div>
+      <h1 class="text-2xl font-bold"><%= @live_record.artist.name %></h1>
+      <p class="mt-2"><%= l @live_record.event_date %></p>
+      <% if @live_record.place.present? %>
+        <p><%= @live_record.place %></p>
+      <% end %>
+    </div>
+  <div class="flex gap-2">
+    <%= link_to "編集", edit_live_record_path(@live_record), class: "btn btn-primary" %>
+    <%= button_to "削除", live_record_path(@live_record), method: :delete, class: "btn btn-error", form: { data: { turbo_confirm: "「#{@live_record.artist.name}（#{l @live_record.event_date}）」のライブを削除します。登録したセットリストもすべて削除されます。よろしいですか？" } } %>
   </div>
+</div>
 
   <h2 class="text-xl font-bold mb-4">セットリスト（<%= @setlist_items.size %>曲）</h2>
 

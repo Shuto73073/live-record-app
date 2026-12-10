@@ -1,5 +1,6 @@
 class LiveRecordsController < ApplicationController
-  before_action :set_artists, only: [ :index, :new, :create ]
+  before_action :set_artists, only: [ :index, :new, :create, :edit, :update ]
+  before_action :set_live_record, only: [ :show, :edit, :update, :destroy ]
 
   def index
     @live_records = current_user.live_records.includes(:artist).order(event_date: :desc)
@@ -16,7 +17,6 @@ class LiveRecordsController < ApplicationController
   end
 
   def show
-    @live_record = current_user.live_records.find(params[:id])
     @setlist_items = @live_record.setlist_items.includes(:song).order(:position)
   end
 
@@ -36,10 +36,33 @@ class LiveRecordsController < ApplicationController
     end
   end
 
+  def edit
+  end
+
+  def update
+    @live_record.assign_attributes(live_record_params)
+    @live_record.artist = current_user.artists.find_by(id: params[:live_record][:artist_id])
+    if @live_record.save
+      redirect_to live_record_path(@live_record), notice: "ライブ記録を更新しました"
+    else
+      flash.now[:alert] = "ライブ記録を更新できませんでした"
+      render :edit, status: :unprocessable_content
+    end
+  end
+
+  def destroy
+    @live_record.destroy
+    redirect_to live_records_path, notice: "ライブ記録を削除しました", status: :see_other
+  end
+
   private
 
   def set_artists
     @artists = current_user.artists.includes(:songs).order(created_at: :asc)
+  end
+
+  def set_live_record
+    @live_record = current_user.live_records.find(params[:id])
   end
 
   def live_record_params
