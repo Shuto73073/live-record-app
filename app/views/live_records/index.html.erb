@@ -35,6 +35,7 @@
             <div class="font-bold"><%= live_record.artist.name %></div>
             <div class="text-sm"><%= live_record.place %></div>
           </div>
+          <%= link_to "詳細", live_record_path(live_record), class: "btn btn-outline btn-sm" %>
         </li>
       <% end %>
     </ul>
