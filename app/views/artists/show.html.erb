@@ -14,7 +14,16 @@
   <% if @songs.any? %>
     <ul class="list bg-base-100 rounded-box shadow">
       <% @songs.each do |song| %>
-        <li class="list-row"><%= song.title %></li>
+        <li class="list-row items-center">
+          <div>
+            <% if song.listened? %>
+              <span class="badge badge-success w-20">視聴済み</span>
+            <% else %>
+              <span class="badge badge-outline w-20 text-base-content/50">未視聴</span>
+            <% end %>
+          </div>
+          <div class="list-col-grow"><%= song.title %></div>
+        </li>
       <% end %>
     </ul>
   <% else %>
