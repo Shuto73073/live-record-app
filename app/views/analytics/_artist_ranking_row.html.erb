@@ -1,0 +1,7 @@
+<li class="list-row items-center">
+  <div class="w-12 font-bold tabular-nums"><%= item[:rank] %>位</div>
+  <div class="list-col-grow">
+    <%= link_to item[:artist].name, artist_path(item[:artist]), class: "link link-hover font-bold" %>
+  </div>
+  <div class="tabular-nums"><%= item[:count] %>回</div>
+</li>
