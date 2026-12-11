@@ -1,12 +1,13 @@
 class ArtistsController < ApplicationController
-  before_action :set_artist, only: [ :show, :edit, :update, :destroy ]
+  before_action :set_artist, only: [ :edit, :update, :destroy ]
 
   def index
     @artists = current_user.artists.includes(:songs).order(created_at: :desc)
   end
 
   def show
-    @songs = @artist.songs.includes(:setlist_items).order(created_at: :asc)
+    @artist = current_user.artists.includes(songs: :setlist_items).find(params[:id])
+    @songs = @artist.songs.sort_by { |song| song.created_at }
   end
 
   def new

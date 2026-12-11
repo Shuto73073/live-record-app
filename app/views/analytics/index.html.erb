@@ -6,6 +6,7 @@
   <p>ライブ記録をもとに、あなたのライブ体験の傾向をまとめます。</p>
 
   <h2 class="text-xl font-bold mt-10 mb-4">アーティストランキング</h2>
+  <p class="text-sm text-base-content/80 mb-4">ライブへの通算参加回数が多いアーティスト順に並べます。</p>
 
   <% if @artist_ranking.any? %>
     <ul class="list bg-base-100 rounded-box shadow">
@@ -25,10 +26,12 @@
       </details>
     <% end %>
   <% else %>
-    <p class="text-center">まだライブ記録がありません。ライブ記録を登録すると、ランキングが表示されます。</p>
+    <p class="text-center">まだライブ記録がありません。</p>
+    <p class="text-center">ライブ記録を登録するとランキングが表示されます。</p>
   <% end %>
 
   <h2 class="text-xl font-bold mt-10 mb-4">楽曲ランキング</h2>
+  <p class="text-sm text-base-content/80 mb-4">ライブでの通算視聴回数が多い楽曲順に並べます。</p>
 
   <% if @song_ranking.any? %>
     <ul class="list bg-base-100 rounded-box shadow">
@@ -48,6 +51,31 @@
       </details>
     <% end %>
   <% else %>
-    <p class="text-center">まだセットリストが登録されていません。ライブ記録にセットリストを登録すると、ランキングが表示されます。</p>
+    <p class="text-center">まだセットリストが登録されていません。</p>
+    <p class="text-center">ライブ記録にセットリストを登録するとランキングが表示されます。</p>
+  <% end %>
+
+  <h2 class="text-xl font-bold mt-10 mb-4">コンプリート率</h2>
+  <p class="text-sm text-base-content/80 mb-4">登録した楽曲のうちライブで聴けた楽曲の割合です。アーティスト名をクリックすると詳細を確認できます。</p>
+
+  <% if @artists_by_complete_rate.any? %>
+    <ul class="list bg-base-100 rounded-box shadow">
+      <% @artists_by_complete_rate.first(5).each do |artist| %>
+        <%= render "complete_rate_row", artist: artist %>
+      <% end %>
+    </ul>
+
+    <% if @artists_by_complete_rate.size > 5 %>
+      <details class="mt-4">
+        <summary class="cursor-pointer text-center link link-hover">6件目以降を表示（あと<%= @artists_by_complete_rate.size - 5 %>件）</summary>
+        <ul class="list bg-base-100 rounded-box shadow mt-4">
+          <% @artists_by_complete_rate.drop(5).each do |artist| %>
+            <%= render "complete_rate_row", artist: artist %>
+          <% end %>
+        </ul>
+      </details>
+    <% end %>
+  <% else %>
+    <p class="text-center">まだアーティストが登録されていません。</p>
   <% end %>
 </div>
