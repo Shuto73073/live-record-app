@@ -3,6 +3,7 @@ class User < ApplicationRecord
 
   has_many :artists, dependent: :destroy
   has_many :live_records, through: :artists
+  has_many :songs, through: :artists
 
   normalizes :email, with: ->(email) { email.strip.downcase }
 
@@ -22,6 +23,27 @@ class User < ApplicationRecord
 
     ranking = ranking.sort_by { |item| [ -item[:count], item[:artist].name ] }
 
+    add_ranks(ranking)
+  end
+
+  def song_ranking
+    ranking = []
+
+    songs.includes(:artist, :setlist_items).each do |song|
+      count = song.setlist_items.size
+      if count > 0
+        ranking << { song: song, count: count }
+      end
+    end
+
+    ranking = ranking.sort_by { |item| [ -item[:count], item[:song].artist.name, item[:song].title ] }
+
+    add_ranks(ranking)
+  end
+
+  private
+
+  def add_ranks(ranking)
     ranking.each_with_index do |item, index|
       if index > 0 && item[:count] == ranking[index - 1][:count]
         item[:rank] = ranking[index - 1][:rank]

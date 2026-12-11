@@ -27,4 +27,27 @@
   <% else %>
     <p class="text-center">まだライブ記録がありません。ライブ記録を登録すると、ランキングが表示されます。</p>
   <% end %>
+
+  <h2 class="text-xl font-bold mt-10 mb-4">楽曲ランキング</h2>
+
+  <% if @song_ranking.any? %>
+    <ul class="list bg-base-100 rounded-box shadow">
+      <% @song_ranking.first(5).each do |item| %>
+        <%= render "song_ranking_row", item: item %>
+      <% end %>
+    </ul>
+
+    <% if @song_ranking.size > 5 %>
+      <details class="mt-4">
+        <summary class="cursor-pointer text-center link link-hover">6件目以降を表示（あと<%= @song_ranking.size - 5 %>件）</summary>
+        <ul class="list bg-base-100 rounded-box shadow mt-4">
+          <% @song_ranking.drop(5).each do |item| %>
+            <%= render "song_ranking_row", item: item %>
+          <% end %>
+        </ul>
+      </details>
+    <% end %>
+  <% else %>
+    <p class="text-center">まだセットリストが登録されていません。ライブ記録にセットリストを登録すると、ランキングが表示されます。</p>
+  <% end %>
 </div>
