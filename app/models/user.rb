@@ -41,6 +41,10 @@ class User < ApplicationRecord
     add_ranks(ranking)
   end
 
+  def artists_by_complete_rate
+    artists.includes(songs: :setlist_items).sort_by { |artist| [ -artist.complete_rate, artist.name ] }
+  end
+
   private
 
   def add_ranks(ranking)

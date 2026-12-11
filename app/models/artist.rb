@@ -8,6 +8,18 @@ class Artist < ApplicationRecord
   validates :name, presence: true, length: { maximum: 50 }, uniqueness: { scope: :user_id }
   validate :song_titles_must_be_unique
 
+  def listened_songs_count
+    songs.select { |song| song.listened? }.size
+  end
+
+  def complete_rate
+    if songs.empty?
+      0
+    else
+      listened_songs_count * 100 / songs.size
+    end
+  end
+
   private
 
   def song_titles_must_be_unique

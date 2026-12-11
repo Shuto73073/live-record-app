@@ -1,0 +1,7 @@
+<li class="list-row items-center">
+  <div class="list-col-grow">
+    <%= link_to artist.name, artist_path(artist), class: "link link-hover font-bold" %>
+    <progress class="progress progress-success bg-base-content/20 w-full" value="<%= artist.complete_rate %>" max="100"></progress>
+  </div>
+  <div class="w-12 text-right tabular-nums"><%= artist.complete_rate %>%</div>
+</li>

@@ -9,6 +9,14 @@
     </div>
   </div>
 
+  <div class="mb-8">
+    <div class="flex justify-between mb-1">
+      <span class="font-bold">コンプリート率</span>
+      <span class="tabular-nums"><%= @artist.complete_rate %>%（<%= @artist.listened_songs_count %> / <%= @songs.size %>曲）</span>
+    </div>
+    <progress class="progress progress-success bg-base-content/20 w-full" value="<%= @artist.complete_rate %>" max="100"></progress>
+  </div>
+
   <h2 class="text-xl font-bold mb-4">楽曲（<%= @songs.size %>曲）</h2>
 
   <% if @songs.any? %>
