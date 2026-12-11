@@ -4,4 +4,27 @@
   <h1 class="text-2xl font-bold mb-8">分析</h1>
 
   <p>ライブ記録をもとに、あなたのライブ体験の傾向をまとめます。</p>
+
+  <h2 class="text-xl font-bold mt-10 mb-4">アーティストランキング</h2>
+
+  <% if @artist_ranking.any? %>
+    <ul class="list bg-base-100 rounded-box shadow">
+      <% @artist_ranking.first(5).each do |item| %>
+        <%= render "artist_ranking_row", item: item %>
+      <% end %>
+    </ul>
+
+    <% if @artist_ranking.size > 5 %>
+      <details class="mt-4">
+        <summary class="cursor-pointer text-center link link-hover">6件目以降を表示（あと<%= @artist_ranking.size - 5 %>件）</summary>
+        <ul class="list bg-base-100 rounded-box shadow mt-4">
+          <% @artist_ranking.drop(5).each do |item| %>
+            <%= render "artist_ranking_row", item: item %>
+          <% end %>
+        </ul>
+      </details>
+    <% end %>
+  <% else %>
+    <p class="text-center">まだライブ記録がありません。ライブ記録を登録すると、ランキングが表示されます。</p>
+  <% end %>
 </div>
