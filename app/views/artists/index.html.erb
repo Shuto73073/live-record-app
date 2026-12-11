@@ -5,6 +5,7 @@
     <h1 class="text-2xl font-bold">アーティスト一覧</h1>
     <%= link_to "新規登録", new_artist_path, class: "btn btn-primary" %>
   </div>
+  <p class="text-sm text-base-content/80 mb-8">ライブ記録では、ここで登録したアーティストと楽曲だけを選択できます。まずはアーティスト登録をしましょう！</p>
 
   <% if @artists.any? %>
     <ul class="list bg-base-100 rounded-box shadow">
