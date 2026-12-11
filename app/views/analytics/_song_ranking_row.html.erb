@@ -1,0 +1,8 @@
+<li class="list-row items-center">
+  <div class="w-12 font-bold tabular-nums"><%= item[:rank] %>位</div>
+  <div class="list-col-grow">
+    <div class="font-bold"><%= item[:song].title %></div>
+    <div class="text-sm"><%= item[:song].artist.name %></div>
+  </div>
+  <div class="tabular-nums"><%= item[:count] %>回</div>
+</li>
