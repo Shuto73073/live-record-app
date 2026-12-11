@@ -6,7 +6,7 @@ class ArtistsController < ApplicationController
   end
 
   def show
-    @songs = @artist.songs.order(created_at: :asc)
+    @songs = @artist.songs.includes(:setlist_items).order(created_at: :asc)
   end
 
   def new
