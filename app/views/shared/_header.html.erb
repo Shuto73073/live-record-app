@@ -1,13 +1,19 @@
-<header class="navbar bg-base-100 shadow-sm">
+<header class="navbar bg-base-100 shadow-sm flex-wrap">
   <div class="flex-1">
-    <%= link_to "ライブコレクション", root_path, class: "btn btn-ghost text-xl" %>
+    <%= link_to "ライブコレクション", root_path, class: "btn btn-ghost text-xl whitespace-nowrap" %>
   </div>
+
+  <% if logged_in? %>
+    <div class="order-last w-full flex justify-center gap-2 md:order-none md:w-auto">
+      <%= link_to "アーティスト一覧", artists_path, class: "btn btn-ghost btn-sm" %>
+      <%= link_to "ライブ記録一覧", live_records_path, class: "btn btn-ghost btn-sm" %>
+      <%= link_to "分析", analytics_path, class: "btn btn-ghost btn-sm" %>
+    </div>
+  <% end %>
 
   <div class="flex items-center gap-2">
     <% if logged_in? %>
-      <%= link_to "アーティスト一覧", artists_path, class: "btn btn-ghost btn-sm" %>
-      <%= link_to "ライブ記録一覧", live_records_path, class: "btn btn-ghost btn-sm" %>
-      <span class="hidden sm:inline"><%= current_user.name %> さん</span>
+      <span class="hidden md:inline ml-4"><%= current_user.name %> さん</span>
       <%= button_to "ログアウト", logout_path, method: :delete, class: "btn btn-ghost btn-sm" %>
     <% else %>
       <%= link_to "新規会員登録", new_user_path, class: "btn btn-primary btn-sm" %>
