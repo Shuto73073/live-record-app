@@ -14,6 +14,8 @@ class LiveRecordsController < ApplicationController
       keyword = "%#{params[:keyword]}%"
       @live_records = @live_records.left_joins(setlist_items: :song).where("artists.name ILIKE ? OR live_records.title ILIKE ? OR songs.title ILIKE ? OR live_records.place ILIKE ?", keyword, keyword, keyword, keyword).distinct
     end
+
+    @pagy, @live_records = pagy(@live_records)
   end
 
   def show
