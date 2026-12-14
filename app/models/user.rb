@@ -26,10 +26,15 @@ class User < ApplicationRecord
     add_ranks(ranking)
   end
 
-  def song_ranking
+  def song_ranking(artist = nil)
     ranking = []
 
-    songs.includes(:artist, :setlist_items).each do |song|
+    target_songs = songs
+    if artist
+      target_songs = target_songs.where(artist: artist)
+    end
+
+    target_songs.includes(:artist, :setlist_items).each do |song|
       count = song.setlist_items.size
       if count > 0
         ranking << { song: song, count: count }
