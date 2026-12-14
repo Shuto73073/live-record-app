@@ -21,7 +21,7 @@
 
   <% if params[:keyword].present? %>
     <div class="flex justify-between items-center mb-4">
-      <p>「<%= params[:keyword] %>」の検索結果：<%= @live_records.size %>件</p>
+      <p>「<%= params[:keyword] %>」の検索結果：<%= @pagy.count %>件</p>
       <%= link_to "クリア", live_records_path(artist_id: params[:artist_id]), class: "btn btn-ghost btn-sm" %>
     </div>
   <% end %>
@@ -42,6 +42,24 @@
         </li>
       <% end %>
     </ul>
+
+    <% if @pagy.last > 1 %>
+      <div class="flex justify-center items-center gap-4 mt-6">
+        <% if @pagy.previous %>
+          <%= link_to "前へ", @pagy.page_url(:previous), class: "btn btn-sm" %>
+        <% else %>
+          <span class="btn btn-sm btn-disabled">前へ</span>
+        <% end %>
+
+        <span class="tabular-nums"><%= @pagy.page %> / <%= @pagy.last %> ページ</span>
+
+        <% if @pagy.next %>
+          <%= link_to "次へ", @pagy.page_url(:next), class: "btn btn-sm" %>
+        <% else %>
+          <span class="btn btn-sm btn-disabled">次へ</span>
+        <% end %>
+      </div>
+    <% end %>
   <% elsif params[:keyword].present? || @artist %>
     <p class="text-center">該当するライブ記録がありません。</p>
   <% else %>
