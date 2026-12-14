@@ -45,4 +45,21 @@ RSpec.describe "LiveRecords", type: :request do
     }.to change(LiveRecord, :count).by(-1)
     expect(response).to redirect_to(live_records_path)
   end
+
+  it "キーワードに合うライブ記録だけが表示されること" do
+    create(:live_record, artist: artist, title: "春ツアー")
+    create(:live_record, artist: artist, title: "冬フェス")
+    get live_records_path, params: { keyword: "春" }
+    expect(response.body).to include("春ツアー")
+    expect(response.body).not_to include("冬フェス")
+  end
+
+  it "アーティストで絞り込めること" do
+    other_artist = create(:artist, user: user)
+    create(:live_record, artist: artist, title: "選んだアーティストのライブ")
+    create(:live_record, artist: other_artist, title: "別のアーティストのライブ")
+    get live_records_path, params: { artist_id: artist.id }
+    expect(response.body).to include("選んだアーティストのライブ")
+    expect(response.body).not_to include("別のアーティストのライブ")
+  end
 end
