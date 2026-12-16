@@ -1,8 +1,9 @@
 class LiveRecordsController < ApplicationController
-  before_action :set_artists, only: [ :index, :new, :create, :edit, :update ]
+  before_action :set_artists, only: [ :new, :create, :edit, :update ]
   before_action :set_live_record, only: [ :show, :edit, :update, :destroy ]
 
   def index
+    @artists = current_user.artists.order(created_at: :asc)
     @live_records = current_user.live_records.includes(:artist).order(event_date: :desc)
 
     if params[:artist_id].present?

@@ -15,7 +15,7 @@ class User < ApplicationRecord
     ranking = []
 
     artists.includes(:live_records).each do |artist|
-      count = artist.live_records.size
+      count = artist.live_records.length
       if count > 0
         ranking << { artist: artist, count: count }
       end
