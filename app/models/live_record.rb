@@ -12,6 +12,11 @@ class LiveRecord < ApplicationRecord
 
   before_save :set_positions
 
+  def self.search(keyword)
+    keyword = "%#{keyword}%"
+    left_joins(setlist_items: :song).where("artists.name ILIKE ? OR live_records.title ILIKE ? OR songs.title ILIKE ? OR live_records.place ILIKE ?", keyword, keyword, keyword, keyword).distinct
+  end
+
   private
 
   def songs_must_belong_to_artist

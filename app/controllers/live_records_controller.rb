@@ -12,8 +12,7 @@ class LiveRecordsController < ApplicationController
     end
 
     if params[:keyword].present?
-      keyword = "%#{params[:keyword]}%"
-      @live_records = @live_records.left_joins(setlist_items: :song).where("artists.name ILIKE ? OR live_records.title ILIKE ? OR songs.title ILIKE ? OR live_records.place ILIKE ?", keyword, keyword, keyword, keyword).distinct
+      @live_records = @live_records.search(params[:keyword])
     end
 
     @pagy, @live_records = pagy(@live_records)
@@ -30,7 +29,7 @@ class LiveRecordsController < ApplicationController
 
   def create
     @live_record = LiveRecord.new(live_record_params)
-    @live_record.artist = current_user.artists.find_by(id: params[:live_record][:artist_id])
+    @live_record.artist = selected_artist
     if @live_record.save
       redirect_to live_records_path, notice: "ライブ記録を登録しました"
     else
@@ -44,7 +43,7 @@ class LiveRecordsController < ApplicationController
 
   def update
     @live_record.assign_attributes(live_record_params)
-    @live_record.artist = current_user.artists.find_by(id: params[:live_record][:artist_id])
+    @live_record.artist = selected_artist
     if @live_record.save
       redirect_to live_record_path(@live_record), notice: "ライブ記録を更新しました"
     else
@@ -66,6 +65,10 @@ class LiveRecordsController < ApplicationController
 
   def set_live_record
     @live_record = current_user.live_records.find(params[:id])
+  end
+
+  def selected_artist
+    current_user.artists.find_by(id: params[:live_record][:artist_id])
   end
 
   def live_record_params
