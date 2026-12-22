@@ -21,7 +21,7 @@ gem "jbuilder"
 
 gem "rails-i18n", "~> 8.1"
 
-gem "pagy", "~> 43.0"
+gem "pagy", "~> 43.8"
 
 # Use Active Model has_secure_password [https://guides.rubyonrails.org/active_model_basics.html#securepassword]
 gem "bcrypt", "~> 3.1.7"
